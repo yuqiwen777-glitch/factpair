@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>FactPair Lab · 合成数据实验</title
+  ><link rel="stylesheet" href="style.css" />
+  <style>
+    .num {
+      font-variant-numeric: tabular-nums;
+    }
+    td,
+    th {
+      text-align: right;
+      padding: 7px 5px;
+    }
+    th:first-child,
+    td:first-child {
+      text-align: left;
+    }
+    tr.focus {
+      background: #e1edff;
+    }
+    tr.bad {
+      color: #a3411a;
+    }
+    input {
+      width: 100%;
+      accent-color: #234fba;
+    }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      background: #edf2fa;
+      padding: 14px;
+      border-radius: 8px;
+    }
+    button:disabled {
+      opacity: 0.45;
+    }
+    h1 {
+      line-height: 1.3;
+    }
+  </style>
+  <header>
+    <nav>
+      <strong>FactPair / Lab</strong>
+      <div>
+        <a href="./">核查工具</a>　<a
+          href="https://github.com/yuqiwen777-glitch/factpair"
+          >GitHub ↗</a
+        >
+      </div>
+    </nav>
+  </header>
+  <main>
+    <h1>当两个城市的金额互换，谁能发现？</h1>
+    <p>
+      双语账表清洗实验 · 500 组反事实样本 · Python 生成与回放 · 规则基线对照
+    </p>
+    <div class="stats">
+      <div>合成任务<b>1,000</b></div>
+      <div>工具调用<b>6,371</b></div>
+      <div>金额写入<b>625</b></div>
+      <div>留出测试样本<b>200</b></div>
+    </div>
+    <section>
+      <div class="row">
+        <h2>逐步回放一条参考轨迹</h2>
+        <select id="kind" aria-label="扰动类型">
+          <option value="swap">金额互换</option>
+          <option value="clean">正确对照</option>
+          <option value="digit">数值偏移</option>
+          <option value="missing">缺失城市</option>
+          <option value="scale">数量级错误</option>
+        </select>
+      </div>
+      <p>
+        原文以万元记录，英文稿以人民币元记录。橙色行表示数值不一致，蓝底表示当前工具操作。按「下一步」查看核查过程。
+      </p>
+      <div class="grid">
+        <div class="scroll">
+          <table class="num">
+            <thead>
+              <tr>
+                <th>城市</th>
+                <th>原文 / 万元</th>
+                <th>当前稿 / 元</th>
+              </tr>
+            </thead>
+            <tbody id="ledger"></tbody>
+          </table>
+        </div>
+        <div>
+          <div class="row">
+            <b id="status"></b><button id="start">重置</button>
+          </div>
+          <pre id="call"></pre>
+          <input
+            id="step"
+            type="range"
+            min="0"
+            value="0"
+            aria-label="回放进度"
+          />
+          <div class="row">
+            <button id="prev">上一步</button
+            ><button id="next" class="primary">下一步 →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>同一批测试题，三种匹配方式</h2>
+      <div class="scroll">
+        <table>
+          <tr>
+            <th>匹配方式</th>
+            <th>漏报</th>
+            <th>误报</th>
+            <th>F1</th>
+          </tr>
+          <tr>
+            <td>全文数字集合</td>
+            <td>25</td>
+            <td>0</td>
+            <td>0.857</td>
+          </tr>
+          <tr>
+            <td>对应行</td>
+            <td>0</td>
+            <td>50</td>
+            <td>0.800</td>
+          </tr>
+          <tr>
+            <td>已知城市 ID</td>
+            <td>0</td>
+            <td>0</td>
+            <td>1.000</td>
+          </tr>
+        </table>
+      </div>
+      <p>
+        每条任务只判定是否有错。全文比较保留重复数字的次数，但无法定位互换。逐行对齐会误报顺序变化。第三组预先知道城市映射，是受控参考上限。样本与轨迹均由程序生成，未训练或调用大模型。
+      </p>
+      <div class="actions">
+        <a
+          href="https://github.com/yuqiwen777-glitch/factpair/blob/main/synthesis.py"
+          >生成与验证源码 ↗</a
+        ><a href="examples.json">示例 JSON</a
+        ><a href="https://github.com/yuqiwen777-glitch/factpair#reproduce"
+          >复现实验 ↗</a
+        >
+      </div>
+    </section>
+  </main>
+  <script src="lab.js"></script>
+</html>

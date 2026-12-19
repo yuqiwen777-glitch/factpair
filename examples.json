@@ -1,0 +1,495 @@
+{
+  "swap": {
+    "group": 80,
+    "split": "test",
+    "label": "swap",
+    "source": {
+      "Shenzhen": 9142,
+      "Beijing": 6003,
+      "Nanjing": 1490,
+      "Hangzhou": 6475,
+      "Wuhan": 239,
+      "Guangzhou": 4343
+    },
+    "draft": {
+      "Shenzhen": 2390000,
+      "Beijing": 60030000,
+      "Nanjing": 14900000,
+      "Hangzhou": 64750000,
+      "Wuhan": 91420000,
+      "Guangzhou": 43430000
+    },
+    "trace": [
+      {
+        "action": {
+          "tool": "lookup",
+          "city": "Beijing"
+        },
+        "result": "北京：6003万元"
+      },
+      {
+        "action": {
+          "tool": "lookup",
+          "city": "Guangzhou"
+        },
+        "result": "广州：4343万元"
+      },
+      {
+        "action": {
+          "tool": "lookup",
+          "city": "Hangzhou"
+        },
+        "result": "杭州：6475万元"
+      },
+      {
+        "action": {
+          "tool": "lookup",
+          "city": "Nanjing"
+        },
+        "result": "南京：1490万元"
+      },
+      {
+        "action": {
+          "tool": "lookup",
+          "city": "Shenzhen"
+        },
+        "result": "深圳：9142万元"
+      },
+      {
+        "action": {
+          "tool": "put",
+          "city": "Shenzhen",
+          "cny": 91420000
+        },
+        "result": "updated"
+      },
+      {
+        "action": {
+          "tool": "lookup",
+          "city": "Wuhan"
+        },
+        "result": "武汉：239万元"
+      },
+      {
+        "action": {
+          "tool": "put",
+          "city": "Wuhan",
+          "cny": 2390000
+        },
+        "result": "updated"
+      },
+      {
+        "action": {
+          "tool": "submit"
+        },
+        "result": "submitted"
+      }
+    ]
+  },
+  "clean": {
+    "group": 300,
+    "split": "test",
+    "label": "clean",
+    "source": {
+      "Hangzhou": 3686,
+      "Xiamen": 9206,
+      "Shanghai": 6382,
+      "Suzhou": 3903,
+      "Shenzhen": 8381,
+      "Qingdao": 4723,
+      "Chengdu": 780,
+      "Ningbo": 6262
+    },
+    "draft": {
+      "Qingdao": 47230000,
+      "Shenzhen": 83810000,
+      "Hangzhou": 36860000,
+      "Ningbo": 62620000,
+      "Shanghai": 63820000,
+      "Chengdu": 7800000,
+      "Xiamen": 92060000,
+      "Suzhou": 39030000
+    },
+    "trace": [
+      {
+        "action": {
+          "tool": "lookup",
+          "city": "Chengdu"
+        },
+        "result": "成都：780万元"
+      },
+      {
+        "action": {
+          "tool": "lookup",
+          "city": "Hangzhou"
+        },
+        "result": "杭州：3686万元"
+      },
+      {
+        "action": {
+          "tool": "lookup",
+          "city": "Ningbo"
+        },
+        "result": "宁波：6262万元"
+      },
+      {
+        "action": {
+          "tool": "lookup",
+          "city": "Qingdao"
+        },
+        "result": "青岛：4723万元"
+      },
+      {
+        "action": {
+          "tool": "lookup",
+          "city": "Shanghai"
+        },
+        "result": "上海：6382万元"
+      },
+      {
+        "action": {
+          "tool": "lookup",
+          "city": "Shenzhen"
+        },
+        "result": "深圳：8381万元"
+      },
+      {
+        "action": {
+          "tool": "lookup",
+          "city": "Suzhou"
+        },
+        "result": "苏州：3903万元"
+      },
+      {
+        "action": {
+          "tool": "lookup",
+          "city": "Xiamen"
+        },
+        "result": "厦门：9206万元"
+      },
+      {
+        "action": {
+          "tool": "submit"
+        },
+        "result": "submitted"
+      }
+    ]
+  },
+  "scale": {
+    "group": 465,
+    "split": "test",
+    "label": "scale",
+    "source": {
+      "Ningbo": 8162,
+      "Guangzhou": 2899,
+      "Hangzhou": 2628,
+      "Chengdu": 717,
+      "Shanghai": 896,
+      "Beijing": 5977,
+      "Shenzhen": 4681,
+      "Wuhan": 3444,
+      "Qingdao": 7132
+    },
+    "draft": {
+      "Ningbo": 81620000,
+      "Guangzhou": 28990000,
+      "Hangzhou": 26280000,
+      "Chengdu": 7170000,
+      "Shanghai": 89600000,
+      "Beijing": 59770000,
+      "Shenzhen": 46810000,
+      "Wuhan": 34440000,
+      "Qingdao": 71320000
+    },
+    "trace": [
+      {
+        "action": {
+          "tool": "lookup",
+          "city": "Beijing"
+        },
+        "result": "北京：5977万元"
+      },
+      {
+        "action": {
+          "tool": "lookup",
+          "city": "Chengdu"
+        },
+        "result": "成都：717万元"
+      },
+      {
+        "action": {
+          "tool": "lookup",
+          "city": "Guangzhou"
+        },
+        "result": "广州：2899万元"
+      },
+      {
+        "action": {
+          "tool": "lookup",
+          "city": "Hangzhou"
+        },
+        "result": "杭州：2628万元"
+      },
+      {
+        "action": {
+          "tool": "lookup",
+          "city": "Ningbo"
+        },
+        "result": "宁波：8162万元"
+      },
+      {
+        "action": {
+          "tool": "lookup",
+          "city": "Qingdao"
+        },
+        "result": "青岛：7132万元"
+      },
+      {
+        "action": {
+          "tool": "lookup",
+          "city": "Shanghai"
+        },
+        "result": "上海：896万元"
+      },
+      {
+        "action": {
+          "tool": "put",
+          "city": "Shanghai",
+          "cny": 8960000
+        },
+        "result": "updated"
+      },
+      {
+        "action": {
+          "tool": "lookup",
+          "city": "Shenzhen"
+        },
+        "result": "深圳：4681万元"
+      },
+      {
+        "action": {
+          "tool": "lookup",
+          "city": "Wuhan"
+        },
+        "result": "武汉：3444万元"
+      },
+      {
+        "action": {
+          "tool": "submit"
+        },
+        "result": "submitted"
+      }
+    ]
+  },
+  "missing": {
+    "group": 435,
+    "split": "test",
+    "label": "missing",
+    "source": {
+      "Ningbo": 7791,
+      "Suzhou": 2289,
+      "Wuhan": 3094,
+      "Qingdao": 9111,
+      "Xiamen": 6312,
+      "Hangzhou": 5913,
+      "Chengdu": 6846,
+      "Beijing": 2538,
+      "Guangzhou": 4737
+    },
+    "draft": {
+      "Ningbo": 77910000,
+      "Suzhou": 22890000,
+      "Qingdao": 91110000,
+      "Xiamen": 63120000,
+      "Hangzhou": 59130000,
+      "Chengdu": 68460000,
+      "Beijing": 25380000,
+      "Guangzhou": 47370000
+    },
+    "trace": [
+      {
+        "action": {
+          "tool": "lookup",
+          "city": "Beijing"
+        },
+        "result": "北京：2538万元"
+      },
+      {
+        "action": {
+          "tool": "lookup",
+          "city": "Chengdu"
+        },
+        "result": "成都：6846万元"
+      },
+      {
+        "action": {
+          "tool": "lookup",
+          "city": "Guangzhou"
+        },
+        "result": "广州：4737万元"
+      },
+      {
+        "action": {
+          "tool": "lookup",
+          "city": "Hangzhou"
+        },
+        "result": "杭州：5913万元"
+      },
+      {
+        "action": {
+          "tool": "lookup",
+          "city": "Ningbo"
+        },
+        "result": "宁波：7791万元"
+      },
+      {
+        "action": {
+          "tool": "lookup",
+          "city": "Qingdao"
+        },
+        "result": "青岛：9111万元"
+      },
+      {
+        "action": {
+          "tool": "lookup",
+          "city": "Suzhou"
+        },
+        "result": "苏州：2289万元"
+      },
+      {
+        "action": {
+          "tool": "lookup",
+          "city": "Wuhan"
+        },
+        "result": "武汉：3094万元"
+      },
+      {
+        "action": {
+          "tool": "put",
+          "city": "Wuhan",
+          "cny": 30940000
+        },
+        "result": "updated"
+      },
+      {
+        "action": {
+          "tool": "lookup",
+          "city": "Xiamen"
+        },
+        "result": "厦门：6312万元"
+      },
+      {
+        "action": {
+          "tool": "submit"
+        },
+        "result": "submitted"
+      }
+    ]
+  },
+  "digit": {
+    "group": 330,
+    "split": "test",
+    "label": "digit",
+    "source": {
+      "Nanjing": 4234,
+      "Chengdu": 3107,
+      "Shenzhen": 100,
+      "Hangzhou": 127,
+      "Beijing": 9480,
+      "Guangzhou": 8572,
+      "Ningbo": 1941,
+      "Suzhou": 8526,
+      "Xiamen": 128
+    },
+    "draft": {
+      "Nanjing": 42340000,
+      "Chengdu": 31070000,
+      "Shenzhen": 1000000,
+      "Hangzhou": 1270000,
+      "Beijing": 94800000,
+      "Guangzhou": 85720000,
+      "Ningbo": 19420000,
+      "Suzhou": 85260000,
+      "Xiamen": 1280000
+    },
+    "trace": [
+      {
+        "action": {
+          "tool": "lookup",
+          "city": "Beijing"
+        },
+        "result": "北京：9480万元"
+      },
+      {
+        "action": {
+          "tool": "lookup",
+          "city": "Chengdu"
+        },
+        "result": "成都：3107万元"
+      },
+      {
+        "action": {
+          "tool": "lookup",
+          "city": "Guangzhou"
+        },
+        "result": "广州：8572万元"
+      },
+      {
+        "action": {
+          "tool": "lookup",
+          "city": "Hangzhou"
+        },
+        "result": "杭州：127万元"
+      },
+      {
+        "action": {
+          "tool": "lookup",
+          "city": "Nanjing"
+        },
+        "result": "南京：4234万元"
+      },
+      {
+        "action": {
+          "tool": "lookup",
+          "city": "Ningbo"
+        },
+        "result": "宁波：1941万元"
+      },
+      {
+        "action": {
+          "tool": "put",
+          "city": "Ningbo",
+          "cny": 19410000
+        },
+        "result": "updated"
+      },
+      {
+        "action": {
+          "tool": "lookup",
+          "city": "Shenzhen"
+        },
+        "result": "深圳：100万元"
+      },
+      {
+        "action": {
+          "tool": "lookup",
+          "city": "Suzhou"
+        },
+        "result": "苏州：8526万元"
+      },
+      {
+        "action": {
+          "tool": "lookup",
+          "city": "Xiamen"
+        },
+        "result": "厦门：128万元"
+      },
+      {
+        "action": {
+          "tool": "submit"
+        },
+        "result": "submitted"
+      }
+    ]
+  }
+}
