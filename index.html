@@ -1,22 +1,60 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FactPair · 译文里，哪个数字变了？</title>
-<style>
-*{box-sizing:border-box}body{--accent:#2255bd;margin:4vh auto;padding:0 5%;max-width:980px;background:#f6f6f1;color:#202734;font:17px/1.65 system-ui,sans-serif}
-header{display:flex;justify-content:space-between;border-bottom:1px solid #ccd0ce;padding-bottom:14px;color:var(--accent);font-weight:750}
-a,b{color:var(--accent)}h1{font-size:clamp(28px,4vw,44px);line-height:1.25;margin:42px 0 12px}h2{font-size:22px;margin:0}
-.row,#out{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
-#out{grid-template-columns:minmax(0,1fr)}
-label,small{display:block;font-size:15px;color:#495263;margin:15px 0}
-input,textarea,section,button{font:inherit;border-radius:12px;padding:14px;border:1px solid #d9dedc;background:white;width:100%;overflow-wrap:anywhere}
-textarea{min-height:95px}input,textarea{display:block;margin-top:6px}
-button{background:var(--accent);color:white;width:auto;text-align:left;padding:11px 20px;cursor:pointer;margin:5px 0}button:hover{filter:brightness(1.2)}
-#export{color:var(--accent);background:transparent;margin:20px 0}
-.bar{background:#ecefea;border-radius:6px;overflow:hidden}i{height:10px;display:block;background:var(--accent)}b{float:right}#note{font-weight:700}
-</style>
-<header>FactPair<a href="https://github.com/yuqiwen777-glitch/factpair">GitHub ↗</a></header>
-<main><h1>译文里，哪个数字变了？</h1><p>粘贴中英文段落，查找漏译、增译或数值变化。文本只在本地处理。</p>
-<label>中文原文<textarea id=src>试点覆盖 1.2 万名学生。完成率从 42% 提升至 58%。</textarea></label><label>English translation<textarea id=dst>The pilot reached 12,000 students. Completion rose from 42% to 85%.</textarea></label><button>核对数字</button>
-<p id="note" aria-live="polite"></p><div id="out"></div>
-<button id="export">导出 JSON ↓</button><small>按数值与出现次数匹配，无法识别主语互换、币种变化或中文大写数字。请对照上下文复核。</small></main>
-<script src="core.js"></script><script src="app.js"></script></html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>FactPair · 双语数字核查</title
+  ><link rel="stylesheet" href="style.css" />
+  <header>
+    <nav>
+      <strong>FactPair　/　数字核查</strong
+      ><a href="https://github.com/yuqiwen777-glitch/factpair">GitHub ↗</a>
+    </nav>
+  </header>
+  <main>
+    <h1>逐段核对译文中的数字</h1>
+    <p>
+      一行对应一段，保留空行。可导入 UTF-8 文本，全文模式适合换行不一致的稿件。
+    </p>
+    <section class="controls">
+      <div class="grid">
+        <label
+          >原文 · Source<textarea id="src"></textarea
+          ><input type="file" id="left" accept=".txt,.md" /></label
+        ><label
+          >译文 · Translation<textarea id="dst"></textarea
+          ><input type="file" id="right" accept=".txt,.md"
+        /></label>
+      </div>
+      <hr />
+      <div class="row">
+        <div class="actions">
+          <select aria-label="对齐" id="mode">
+            <option>按行配对</option>
+            <option>全文核对</option></select
+          ><button id="run" class="primary">开始核查</button>
+        </div>
+        <button id="clear">清空文本</button>
+      </div>
+    </section>
+    <div id="msg" role="status" class="warn"></div>
+    <div id="stats" class="stats"></div>
+    <div class="row">
+      <select id="filter" aria-label="显示范围">
+        <option>待复核</option>
+        <option>已处理</option>
+        <option>全部段落</option>
+      </select>
+      <div class="actions">
+        <button id="json">导出 JSON</button><button id="csv">复核表 CSV</button
+        ><button id="print">打印</button>
+      </div>
+    </div>
+    <div id="out"></div>
+    <footer>
+      仅在本地处理。支持中英文数量级、年月日、币种、百分比、百分点、米和克。相同段落内的主语互换、复杂范围、拼写数词和汇率需要人工核查。刷新会清除记录。
+    </footer>
+  </main>
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</html>

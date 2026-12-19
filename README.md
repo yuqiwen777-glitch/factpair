@@ -1,24 +1,11 @@
-# FactPair
+# FactPair · 双语数字复核
 
-Local Chinese–English numeric consistency checker for editors · 万 / 亿, million, percentages and duplicates
+[Review a translation](https://yuqiwen777-glitch.github.io/factpair/) · [Core](core.js) · [CLI](cli.js)
 
-**[Try the live demo](https://yuqiwen777-glitch.github.io/factpair/)** · 译文里，哪个数字变了？
+A local editorial queue for bilingual reports. Import two UTF-8 files with one aligned segment per line. Resolve each flag with a note and export all rows as CSV or JSON before editing or closing. No network processing.
 
-粘贴中英文段落，查找漏译、增译或数值变化。文本只在本地处理。 按数值与出现次数匹配，无法识别主语互换、币种变化或中文大写数字。请对照上下文复核。
+**Regression case** — Shanghai 320 / Guangzhou 230 translated as Shanghai 230 / Guangzhou 320. Whole-document counts match. Segment mode catches both. Empty lines preserve alignment.
 
-Paste a bilingual draft to flag numbers that disappeared or appeared in translation. For example, 1.2 万 matches 12,000 while 58% and 85% are flagged separately. Export the review list as JSON.
+Numbers are normalized with string decimal shifts, then reconciled as multisets per line. Currency codes, percent vs percentage points, supported metric units and year-first numeric dates have distinct keys. USD is assumed for $, CNY for ¥ and 元. No exchange rates or calendar validation. Ambiguous abbreviations, OCR, standalone signs, ranges and within-line subject swaps need human review. Matching numbers do not establish factual accuracy.
 
-NFKC normalization → signed decimal tokenization → string decimal shifts → multiset reconciliation. Each target occurrence is consumed once. Expected linear matching time with a Map. Percentages have their own keys.
-
-This checks numeric consistency only. Swapping two subjects can pass. No currency conversion, spelled-out numerals, scientific notation or date parsing. Hyphens can be read as signs. Use short aligned passages.
-
-## Run locally
-
-Open index.html in a browser. No build, network requests or API keys required. Run `node test.js` with Node 20+ to execute the regression checks.
-
-- [Core logic](core.js)
-- [Browser UI](app.js)
-- [Tests](test.js)
-
-Built with AI coding assistance. All examples are synthetic.
-
+Run node test.js or node cli.js source.txt translation.txt > audit.json. Exit 1 indicates at least one flagged segment. CLI uses line alignment. No npm dependencies.
